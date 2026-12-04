@@ -1,24 +1,25 @@
 <template>
-  <div class="relative bg-white rounded-3xl shadow-2xl shadow-indigo-100/60 border border-gray-100/80 p-8 max-w-md w-full overflow-hidden">
+  <div class="registration-card relative p-6 sm:p-8 max-w-md w-full overflow-hidden">
     <!-- Decorative gradient blobs -->
     <div class="absolute -top-24 -right-24 w-56 h-56 bg-gradient-to-br from-amber-200/50 to-orange-100/30 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-20 -left-20 w-48 h-48 bg-gradient-to-tr from-indigo-200/40 to-purple-100/30 rounded-full blur-3xl pointer-events-none"></div>
 
     <!-- Header -->
     <div class="relative text-center mb-8">
-      <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-50 via-white to-indigo-50 ring-1 ring-indigo-100/80 mb-4 shadow-lg shadow-indigo-100/50">
+      <div class="registration-bee mb-4">
         <img src="/icons/bee.png" alt="Quiz Bee" class="w-12 h-12 drop-shadow-sm" />
       </div>
-      <h2 class="text-2xl font-bold text-gray-900 tracking-tight">Welcome to Quiz Bee!</h2>
-      <p class="text-gray-500 mt-1.5 text-sm">Configure your quiz settings to get started</p>
+      <p class="eyebrow mb-2">New challenge</p>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">Welcome to Quiz Bee!</h2>
+      <p class="text-slate-500 mt-1.5 text-sm">Choose your arena and put your knowledge to the test.</p>
     </div>
 
     <form @submit.prevent="handleSubmit" class="relative space-y-5">
       <!-- Name -->
       <div>
-        <label for="playerName" class="flex items-center gap-1.5 text-sm font-semibold text-gray-700 mb-2">
-          <span class="flex items-center justify-center w-5 h-5 rounded-md bg-indigo-50">
-            <svg class="w-3.5 h-3.5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <label for="playerName" class="flex items-center gap-1.5 text-sm font-semibold text-slate-700 mb-2">
+          <span class="flex items-center justify-center w-5 h-5 rounded-md bg-amber-50">
+            <svg class="w-3.5 h-3.5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
             </svg>
           </span>
@@ -30,7 +31,7 @@
           type="text"
           placeholder="Enter a nickname"
           maxlength="30"
-          class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-gray-900 placeholder-gray-400 bg-gray-50/60 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-400 focus:bg-white focus:shadow-sm focus:shadow-indigo-100/50 transition-all duration-200"
+          class="w-full border border-slate-200 rounded-xl px-4 py-3 text-slate-900 placeholder-slate-400 bg-slate-50/70 focus:outline-none focus:ring-2 focus:ring-amber-400/30 focus:border-amber-400 focus:bg-white transition-all duration-200"
           required
         />
         <p class="text-xs text-gray-400 mt-1.5 flex items-center gap-1">
@@ -43,9 +44,9 @@
 
       <!-- Category -->
       <div>
-        <label for="category" class="flex items-center gap-1.5 text-sm font-semibold text-gray-700 mb-2">
-          <span class="flex items-center justify-center w-5 h-5 rounded-md bg-indigo-50">
-            <svg class="w-3.5 h-3.5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <label for="category" class="flex items-center gap-1.5 text-sm font-semibold text-slate-700 mb-2">
+          <span class="flex items-center justify-center w-5 h-5 rounded-md bg-amber-50">
+            <svg class="w-3.5 h-3.5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
             </svg>
           </span>
@@ -55,7 +56,7 @@
           <select
             id="category"
             v-model="selectedCategory"
-            class="w-full appearance-none border border-gray-200 rounded-xl px-4 py-2.5 pr-10 text-gray-900 bg-gray-50/60 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-400 focus:bg-white focus:shadow-sm focus:shadow-indigo-100/50 transition-all duration-200 cursor-pointer"
+            class="w-full appearance-none border border-slate-200 rounded-xl px-4 py-3 pr-10 text-slate-900 bg-slate-50/70 focus:outline-none focus:ring-2 focus:ring-amber-400/30 focus:border-amber-400 focus:bg-white transition-all duration-200 cursor-pointer"
             @focus="loadCategoriesEmit"
           >
             <option value="0">Any Category</option>
@@ -68,16 +69,16 @@
           </svg>
         </div>
         <p v-if="categoriesLoading" class="text-gray-400 text-xs mt-1.5 flex items-center gap-1.5">
-          <span class="inline-block w-3 h-3 border-2 border-gray-300 border-t-indigo-500 rounded-full animate-spin"></span>
-          Loading categories...
+          <img src="/icons/bee.png" alt="" class="h-5 w-5 animate-bounce" />
+          Loading quiz categories...
         </p>
       </div>
 
       <!-- Difficulty -->
       <div>
-        <label class="flex items-center gap-1.5 text-sm font-semibold text-gray-700 mb-2">
-          <span class="flex items-center justify-center w-5 h-5 rounded-md bg-indigo-50">
-            <svg class="w-3.5 h-3.5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <label class="flex items-center gap-1.5 text-sm font-semibold text-slate-700 mb-2">
+          <span class="flex items-center justify-center w-5 h-5 rounded-md bg-amber-50">
+            <svg class="w-3.5 h-3.5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
           </span>
@@ -92,8 +93,8 @@
             :class="[
               'px-2 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 border',
               selectedDifficulty === option.value
-                ? 'bg-gradient-to-b from-indigo-600 to-indigo-500 text-white border-indigo-500 shadow-md shadow-indigo-200/70 scale-[1.02]'
-                : 'bg-gray-50/60 text-gray-600 border-gray-200 hover:border-indigo-300 hover:text-indigo-600 hover:bg-indigo-50/40'
+                ? 'bg-slate-900 text-white border-slate-900 shadow-md shadow-slate-900/15 scale-[1.02]'
+                : 'bg-slate-50/70 text-slate-600 border-slate-200 hover:border-amber-300 hover:text-amber-800 hover:bg-amber-50/50'
             ]"
           >
             {{ option.label }}
@@ -104,7 +105,7 @@
       <!-- Submit -->
       <button
         type="submit"
-        class="group relative w-full bg-gradient-to-r from-indigo-600 to-indigo-500 text-white font-semibold py-3 px-6 rounded-xl hover:from-indigo-700 hover:to-indigo-600 hover:shadow-lg hover:shadow-indigo-200/80 active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 overflow-hidden"
+        class="group relative w-full bg-slate-900 text-white font-semibold py-3.5 px-6 rounded-xl hover:bg-slate-800 hover:shadow-lg hover:shadow-slate-900/15 active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 overflow-hidden"
       >
         <span class="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></span>
         <span class="relative">Start Quiz</span>

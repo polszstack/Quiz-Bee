@@ -3,9 +3,9 @@
     <!-- Profile Trigger Button -->
     <button 
       @click="isOpen = !isOpen"
-      class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors"
+      class="flex items-center gap-2 px-3 py-2 rounded-xl border border-transparent hover:bg-white hover:border-slate-200 transition-colors"
     >
-      <div class="w-8 h-8 bg-indigo-600 rounded-full flex items-center justify-center">
+      <div class="w-8 h-8 bg-slate-900 rounded-full flex items-center justify-center">
         <span class="text-white text-sm font-medium">D</span>
       </div>
       <svg 

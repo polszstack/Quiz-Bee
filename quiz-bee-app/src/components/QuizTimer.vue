@@ -1,8 +1,8 @@
 <template>
-  <div class="flex justify-center">
-    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 w-full max-w-50">
-      <p class="text-xs text-gray-500 text-center mb-2">Time Remaining</p>
-      <div class="relative w-20 h-20 mx-auto">
+  <div class="flex justify-center h-full">
+    <div class="timer-card w-full">
+      <p class="text-[10px] font-bold text-slate-400 text-center uppercase tracking-widest mb-1">Time</p>
+      <div class="relative w-16 h-16 sm:w-20 sm:h-20 mx-auto">
         <svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
           <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#f3f4f6" stroke-width="3" />
           <circle 
@@ -36,6 +36,6 @@ const props = defineProps<{
 const timerColor = computed(() => {
   if (props.timeLeft <= 5) return '#ef4444'
   if (props.timerWarning) return '#f59e0b'
-  return '#4f46e5'
+  return '#d97706'
 })
 </script>

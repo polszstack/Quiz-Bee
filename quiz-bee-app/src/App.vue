@@ -1,14 +1,16 @@
 <template>
-  <div class="min-h-screen bg-gray-50">
+  <div class="app-shell min-h-screen">
     <!-- Header -->
-    <header class="bg-white border-b border-gray-200 sticky top-0 z-30">
-      <div class="max-w-4xl mx-auto px-4 py-3 sm:py-4">
+    <header class="app-header sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-4 py-3 sm:px-6 sm:py-4">
         <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2 sm:gap-3">
-            <img src="/icons/bee3.png" alt="Quiz Bee" class="w-8 h-8 sm:w-10 sm:h-10" />
+          <div class="flex items-center gap-3">
+            <div class="brand-mark">
+              <img src="/icons/bee3.png" alt="" class="w-7 h-7 sm:w-8 sm:h-8" />
+            </div>
             <div>
-              <h1 class="text-lg sm:text-xl font-bold text-gray-900">Quiz Bee</h1>
-              <p class="text-xs text-gray-500 hidden sm:block">Test your knowledge</p>
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-950">Quiz Bee</h1>
+              <p class="text-[11px] font-medium text-slate-500 hidden sm:block">Daily knowledge challenge</p>
             </div>
           </div>
           <DeveloperProfile />
@@ -16,7 +18,9 @@
       </div>
     </header>
 
-    <main class="max-w-4xl mx-auto px-4 py-6 sm:py-8">
+    <BeeLoadingOverlay v-if="loading" message="Getting your quiz ready" />
+
+    <main class="relative max-w-6xl mx-auto px-4 py-7 sm:px-6 sm:py-10">
       <!-- Registration -->
       <div v-if="gameState === 'registration'" class="flex justify-center">
         <RegistrationForm 
@@ -29,12 +33,15 @@
 
       <!-- Start -->
       <div v-else-if="gameState === 'start'" class="max-w-lg mx-auto">
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8 text-center">
-          <img src="/icons/bee.png" alt="Quiz Bee" class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 sm:mb-6" />
-          <h2 class="text-lg sm:text-xl font-semibold text-gray-900 mb-1">Welcome, {{ playerInfo.name }}!</h2>
-          <p class="text-sm sm:text-base text-gray-500 mb-6 sm:mb-8">Ready to test your knowledge?</p>
+        <div class="start-card p-6 sm:p-8 text-center">
+          <div class="bee-orbit mx-auto mb-5">
+            <img src="/icons/bee.png" alt="Quiz Bee" class="w-14 h-14 sm:w-16 sm:h-16" />
+          </div>
+          <p class="eyebrow mb-2">Ready to begin</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 mb-2">Welcome, {{ playerInfo.name }}!</h2>
+          <p class="text-sm sm:text-base text-slate-500 mb-6">Ten quick questions. Make every second count.</p>
           
-          <div class="bg-gray-50 rounded-xl p-4 sm:p-5 mb-4 sm:mb-6 space-y-2 sm:space-y-3">
+          <div class="settings-panel mb-5 space-y-3">
             <div class="flex justify-between text-xs sm:text-sm">
               <span class="text-gray-500">Category</span>
               <span class="text-gray-900 font-medium">{{ getCategoryName(playerInfo.category) }}</span>
@@ -53,19 +60,19 @@
             </div>
           </div>
 
-          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 sm:p-4 mb-4 sm:mb-6 flex items-start gap-2 sm:gap-3">
+          <div class="integrity-panel mb-5 flex items-start gap-3">
             <span class="text-amber-500 text-base sm:text-lg">🔒</span>
             <p class="text-amber-700 text-xs sm:text-sm text-left">Anti-cheat protection enabled. Please don't switch tabs.</p>
           </div>
           
           <button @click="startGame" :disabled="loading"
-            class="w-full bg-indigo-600 text-white font-medium py-2.5 sm:py-3 px-6 rounded-xl hover:bg-indigo-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed mb-2 sm:mb-3 text-sm sm:text-base">
+            class="primary-button mb-3">
             <span v-if="loading">Loading...</span>
             <span v-else>Start Quiz</span>
           </button>
           
           <button @click="resetGame"
-            class="w-full text-gray-500 py-2 px-4 rounded-xl hover:bg-gray-100 transition-colors text-xs sm:text-sm">
+            class="secondary-button">
             ← Change Settings
           </button>
           
@@ -74,9 +81,11 @@
       </div>
 
       <!-- Quiz -->
-      <div v-else-if="gameState === 'playing' || gameState === 'answered' || gameState === 'timeout'" class="max-w-2xl mx-auto space-y-3 sm:space-y-4">
-        <ScoreBoard :score="score" :total="questions.length" :currentQuestion="currentQuestionIndex + 1" :progress="progress" :playerName="playerInfo.name" />
-         <QuizTimer :timeLeft="questionTimeLeft" :timerWarning="timerWarning" :timePercentage="questionTimePercentage" />
+      <div v-else-if="gameState === 'playing' || gameState === 'answered' || gameState === 'timeout'" class="max-w-5xl mx-auto space-y-4">
+        <div class="game-status-grid">
+          <ScoreBoard :score="score" :total="questions.length" :currentQuestion="currentQuestionIndex + 1" :progress="progress" :playerName="playerInfo.name" />
+          <QuizTimer :timeLeft="questionTimeLeft" :timerWarning="timerWarning" :timePercentage="questionTimePercentage" />
+        </div>
         <SecurityWarning :show="showWarning" :message="warningMessage" :tabSwitchCount="tabSwitchCount" @dismiss="showWarning = false" />
         
         <div v-if="tabSwitchCount > 0 && gameState === 'playing'"
@@ -87,19 +96,19 @@
         
         <QuestionCard v-if="currentQuestion" :question="currentQuestion" :selectedAnswer="selectedAnswer" :isCorrect="isCorrect" :gameState="gameState" :questionChanged="questionChanged" @answer="submitAnswer" />
 
-        <div v-if="gameState === 'timeout'" class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8 text-center">
+        <div v-if="gameState === 'timeout'" class="start-card p-6 sm:p-8 text-center">
           <div class="text-3xl sm:text-4xl mb-2 sm:mb-3">⏰</div>
           <p class="text-base sm:text-lg font-semibold text-gray-900 mb-1 sm:mb-2">Time's up!</p>
           <p v-if="currentQuestion" class="text-sm sm:text-base text-gray-500 mb-4 sm:mb-6">
             Correct answer: <strong class="text-green-600">{{ getCorrectAnswer() }}</strong>
           </p>
-          <button @click="nextQuestion" class="w-full bg-indigo-600 text-white font-medium py-2.5 sm:py-3 px-6 rounded-xl hover:bg-indigo-700 transition-colors text-sm sm:text-base">
+          <button @click="nextQuestion" class="primary-button">
             {{ currentQuestionIndex < questions.length - 1 ? 'Next Question' : 'See Results' }}
           </button>
         </div>
 
         <div v-if="gameState === 'answered'" class="text-center">
-          <button @click="nextQuestion" class="bg-indigo-600 text-white font-medium py-2.5 sm:py-3 px-6 sm:px-8 rounded-xl hover:bg-indigo-700 transition-colors text-sm sm:text-base">
+          <button @click="nextQuestion" class="primary-button max-w-xs mx-auto">
             {{ currentQuestionIndex < questions.length - 1 ? 'Next Question' : 'See Results' }}
           </button>
         </div>
@@ -117,6 +126,7 @@
 import { watch } from 'vue'
 import { useQuiz } from './composables/useQuiz'
 import DeveloperProfile from './components/DeveloperProfile.vue'
+import BeeLoadingOverlay from './components/BeeLoadingOverlay.vue'
 import RegistrationForm from './components/RegistrationForm.vue'
 import ScoreBoard from './components/ScoreBoard.vue'
 import QuestionCard from './components/QuestionCard.vue'

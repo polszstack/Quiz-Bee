@@ -1,6 +1,6 @@
 <template>
   <div
-    class="bg-white rounded-2xl shadow-sm border p-5 sm:p-6 transition-all duration-300"
+    class="question-card p-5 sm:p-7 transition-all duration-300"
     :class="questionChanged ? 'border-amber-300 shadow-amber-100/50' : 'border-gray-200'"
   >
     <!-- Header badges -->
@@ -152,8 +152,8 @@ function optionStateClasses(
     return 'border-gray-200 bg-white text-gray-500 opacity-60'
   }
   if (props.selectedAnswer === opt.original)
-    return 'border-indigo-500 bg-indigo-50 text-indigo-900 shadow-sm shadow-indigo-100'
-  return 'border-gray-200 bg-white text-gray-700 hover:border-indigo-300 hover:bg-indigo-50/40 active:scale-[0.99]'
+    return 'border-slate-800 bg-slate-50 text-slate-950 shadow-sm'
+  return 'border-slate-200 bg-white text-slate-700 hover:border-amber-400 hover:bg-amber-50/40 active:scale-[0.99]'
 }
 
 function badgeClasses(
@@ -165,8 +165,8 @@ function badgeClasses(
   if (showResult.value && props.selectedAnswer === opt.original)
     return 'bg-red-100 text-red-700'
   if (props.selectedAnswer === opt.original)
-    return 'bg-indigo-600 text-white'
-  return 'bg-gray-100 text-gray-600 group-hover:bg-indigo-100 group-hover:text-indigo-700'
+    return 'bg-slate-900 text-white'
+  return 'bg-slate-100 text-slate-600 group-hover:bg-amber-100 group-hover:text-amber-800'
 }
 
 function selectAnswer(original: string) {

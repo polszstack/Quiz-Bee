@@ -1,27 +1,30 @@
 <template>
-  <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
+  <div class="status-card p-4 sm:p-5">
     <div class="flex items-center justify-between mb-3">
       <div class="flex items-center gap-2">
-        <div class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center">
-          <span class="text-indigo-600 text-sm font-medium">{{ playerName.charAt(0).toUpperCase() }}</span>
+        <div class="status-avatar">
+          <span>{{ playerName.charAt(0).toUpperCase() }}</span>
         </div>
-        <span class="text-gray-900 font-medium text-sm">{{ playerName }}</span>
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Player</p>
+          <p class="text-slate-950 font-bold text-sm truncate max-w-28 sm:max-w-48">{{ playerName }}</p>
+        </div>
       </div>
-      <div class="flex items-center gap-4">
+      <div class="flex items-center gap-5 sm:gap-8">
         <div class="text-right">
-          <p class="text-xs text-gray-500">Score</p>
-          <p class="text-lg font-bold text-indigo-600">{{ score }}/{{ total }}</p>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Score</p>
+          <p class="text-lg font-extrabold text-slate-950">{{ score }}<span class="text-slate-400">/{{ total }}</span></p>
         </div>
         <div class="text-right">
-          <p class="text-xs text-gray-500">Question</p>
-          <p class="text-lg font-bold text-gray-900">{{ currentQuestion }}/{{ total }}</p>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Question</p>
+          <p class="text-lg font-extrabold text-slate-950">{{ currentQuestion }}<span class="text-slate-400">/{{ total }}</span></p>
         </div>
       </div>
     </div>
     
-    <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
       <div 
-        class="h-full bg-indigo-600 rounded-full transition-all duration-500 ease-out"
+        class="h-full bg-amber-400 rounded-full transition-all duration-500 ease-out"
         :style="{ width: progress + '%' }"
       ></div>
     </div>
