@@ -4,7 +4,7 @@ import { fetchQuestions, fetchCategories } from '../services/api';
 import { useAntiCheat } from './useAntiCheat';
 
 export function useQuiz() {
-  const playerInfo = ref<PlayerInfo>({ name: '', category: 0, difficulty: 'any' });
+  const playerInfo = ref<PlayerInfo>({ name: '', category: 0, difficulty: 'any', questionCount: 10 });
   const questions = ref<QuestionWithAnswers[]>([]);
   const currentQuestionIndex = ref(0);
   const score = ref(0);
@@ -71,8 +71,8 @@ export function useQuiz() {
     } finally { categoriesLoading.value = false; }
   }
 
-  function registerPlayer(name: string, category: number, difficulty: Difficulty, settings?: Partial<TimerSettings>) {
-    playerInfo.value = { name: name || 'Anonymous Player', category, difficulty };
+  function registerPlayer(name: string, category: number, difficulty: Difficulty, settings?: Partial<TimerSettings>, questionCount = 10) {
+    playerInfo.value = { name: name || 'Anonymous Player', category, difficulty, questionCount };
     if (settings) { timerSettings.value = { ...timerSettings.value, ...settings }; }
     gameState.value = 'start';
   }
@@ -86,6 +86,7 @@ export function useQuiz() {
       selectedAnswer.value = null; isCorrect.value = null;
       gameState.value = 'playing';
       antiCheat.resetAntiCheat();
+      antiCheat.enableAntiCheat();
       startQuestionTimer();
     } catch (e) {
       error.value = 'Failed to load questions.'; gameState.value = 'start';
@@ -120,7 +121,7 @@ export function useQuiz() {
     questions.value = [];
     currentQuestionIndex.value = 0; 
     score.value = 0;
-    playerInfo.value = { name: '', category: 0, difficulty: 'any' };
+    playerInfo.value = { name: '', category: 0, difficulty: 'any', questionCount: 10 };
   }
 
   onUnmounted(() => { stopQuestionTimer(); });

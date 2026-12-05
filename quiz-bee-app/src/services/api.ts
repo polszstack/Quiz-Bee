@@ -24,7 +24,7 @@ export async function fetchQuestions(
 ): Promise<QuestionWithAnswers[]> {
   try {
     const params: Record<string, string | number> = {
-      amount: 10,
+      amount: playerInfo.questionCount,
       type: 'multiple'
     };
 

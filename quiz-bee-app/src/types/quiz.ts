@@ -30,6 +30,7 @@ export interface PlayerInfo {
   name: string;
   category: number;
   difficulty: string;
+  questionCount: number;
 }
 
 export interface CategoryResponse {

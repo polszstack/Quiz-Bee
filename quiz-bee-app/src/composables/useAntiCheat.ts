@@ -5,33 +5,54 @@ export function useAntiCheat() {
   const warningMessage = ref('');
   const showWarning = ref(false);
   const isTabActive = ref(true);
-  const isActive = ref(true);
+  const isActive = ref(false);
+  let isAwayFromQuiz = false;
 
   function handleVisibilityChange() {
-    if (!isActive.value) return;
-    
     if (document.hidden) {
-      isTabActive.value = false;
-      tabSwitchCount.value++;
-      
-      if (tabSwitchCount.value === 1) {
-        showWarningMessage('⚠️ Tab switch detected! Please stay on this tab.');
-      } else if (tabSwitchCount.value === 2) {
-        showWarningMessage('⚠️ Second tab switch detected!');
-      } else if (tabSwitchCount.value === 3) {
-        showWarningMessage('⚠️ Third tab switch! One more and quiz will restart.');
-      } else if (tabSwitchCount.value === 4) {
-        showWarningMessage('🚫 Final warning! Next switch = quiz restart.');
-      } else if (tabSwitchCount.value >= 5) {
-        showWarningMessage('🔄 5 tab switches detected! Restarting quiz...');
-        setTimeout(() => {
-          window.location.reload();
-        }, 2000);
-      }
+      handleLeavingQuiz();
     } else {
-      isTabActive.value = true;
-      setTimeout(() => { showWarning.value = false; }, 3000);
+      handleReturningToQuiz();
     }
+  }
+
+  function handleWindowBlur() {
+    handleLeavingQuiz();
+  }
+
+  function handleWindowFocus() {
+    if (!document.hidden) handleReturningToQuiz();
+  }
+
+  function handleLeavingQuiz() {
+    if (!isActive.value || isAwayFromQuiz) return;
+
+    isAwayFromQuiz = true;
+    isTabActive.value = false;
+    tabSwitchCount.value++;
+
+    if (tabSwitchCount.value === 1) {
+      showWarningMessage('⚠️ Focus lost (1/5). The quiz restarts after 5 focus losses.');
+    } else if (tabSwitchCount.value === 2) {
+      showWarningMessage('⚠️ Focus lost again (2/5).');
+    } else if (tabSwitchCount.value === 3) {
+      showWarningMessage('⚠️ Focus lost (3/5). Two more focus losses restart the quiz.');
+    } else if (tabSwitchCount.value === 4) {
+      showWarningMessage('🚫 Final warning (4/5). The next focus loss restarts the quiz.');
+    } else if (tabSwitchCount.value >= 5) {
+      showWarningMessage('🔄 5 focus losses detected! Restarting quiz...');
+      setTimeout(() => {
+        window.location.reload();
+      }, 2000);
+    }
+  }
+
+  function handleReturningToQuiz() {
+    if (!isAwayFromQuiz) return;
+
+    isAwayFromQuiz = false;
+    isTabActive.value = true;
+    setTimeout(() => { showWarning.value = false; }, 3000);
   }
 
   function showWarningMessage(message: string) {
@@ -44,7 +65,8 @@ export function useAntiCheat() {
     warningMessage.value = '';
     showWarning.value = false;
     isTabActive.value = true;
-    isActive.value = true;
+    isActive.value = false;
+    isAwayFromQuiz = false;
   }
 
   function disableAntiCheat() {
@@ -57,6 +79,8 @@ export function useAntiCheat() {
 
   onMounted(() => {
     document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('blur', handleWindowBlur);
+    window.addEventListener('focus', handleWindowFocus);
     
     document.addEventListener('copy', (e) => {
       e.preventDefault();
@@ -82,6 +106,8 @@ export function useAntiCheat() {
 
   onUnmounted(() => {
     document.removeEventListener('visibilitychange', handleVisibilityChange);
+    window.removeEventListener('blur', handleWindowBlur);
+    window.removeEventListener('focus', handleWindowFocus);
   });
 
   return {

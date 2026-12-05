@@ -102,6 +102,35 @@
         </div>
       </div>
 
+      <!-- Question count -->
+      <div>
+        <label for="questionCount" class="flex items-center gap-1.5 text-sm font-semibold text-slate-700 mb-2">
+          <span class="flex items-center justify-center w-5 h-5 rounded-md bg-amber-50">
+            <svg class="w-3.5 h-3.5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </span>
+          Number of Questions
+        </label>
+        <div id="questionCount" class="grid grid-cols-3 gap-2" role="group" aria-label="Number of questions">
+          <button
+            v-for="count in questionCountOptions"
+            :key="count"
+            type="button"
+            :aria-pressed="selectedQuestionCount === count"
+            @click="selectedQuestionCount = count"
+            :class="[
+              'py-3 rounded-xl text-sm font-semibold transition-all duration-200 border',
+              selectedQuestionCount === count
+                ? 'bg-slate-900 text-white border-slate-900 shadow-md shadow-slate-900/15'
+                : 'bg-slate-50/70 text-slate-600 border-slate-200 hover:border-amber-300 hover:text-amber-800 hover:bg-amber-50/50'
+            ]"
+          >
+            {{ count }}
+          </button>
+        </div>
+      </div>
+
       <!-- Submit -->
       <button
         type="submit"
@@ -127,13 +156,15 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  register: [name: string, category: number, difficulty: Difficulty, settings: { questionTime: number; totalTime: number }]
+  register: [name: string, category: number, difficulty: Difficulty, settings: { questionTime: number; totalTime: number }, questionCount: number]
   loadCategories: []
 }>()
 
 const playerName = ref('')
 const selectedCategory = ref(0)
 const selectedDifficulty = ref<Difficulty>('any')
+const selectedQuestionCount = ref(10)
+const questionCountOptions = [10, 30, 50]
 
 const difficultyOptions: { value: Difficulty; label: string }[] = [
   { value: 'any', label: 'Any' },
@@ -149,12 +180,13 @@ function loadCategoriesEmit() {
 }
 
 function handleSubmit() {
-  if (playerName.value.trim()) {
+  if (playerName.value.trim() && questionCountOptions.includes(selectedQuestionCount.value)) {
     emit('register',
       playerName.value.trim(),
       selectedCategory.value,
       selectedDifficulty.value,
-      { questionTime: 25, totalTime: 0 }
+      { questionTime: 25, totalTime: 0 },
+      selectedQuestionCount.value
     )
   }
 }

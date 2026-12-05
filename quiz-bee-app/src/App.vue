@@ -39,7 +39,7 @@
           </div>
           <p class="eyebrow mb-2">Ready to begin</p>
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 mb-2">Welcome, {{ playerInfo.name }}!</h2>
-          <p class="text-sm sm:text-base text-slate-500 mb-6">Ten quick questions. Make every second count.</p>
+          <p class="text-sm sm:text-base text-slate-500 mb-6">A {{ playerInfo.questionCount }}-question challenge. Make every second count.</p>
           
           <div class="settings-panel mb-5 space-y-3">
             <div class="flex justify-between text-xs sm:text-sm">
@@ -52,7 +52,7 @@
             </div>
             <div class="flex justify-between text-xs sm:text-sm">
               <span class="text-gray-500">Questions</span>
-              <span class="text-gray-900 font-medium">10</span>
+              <span class="text-gray-900 font-medium">{{ playerInfo.questionCount }}</span>
             </div>
             <div class="flex justify-between text-xs sm:text-sm">
               <span class="text-gray-500">Time per Question</span>
@@ -62,7 +62,7 @@
 
           <div class="integrity-panel mb-5 flex items-start gap-3">
             <span class="text-amber-500 text-base sm:text-lg">🔒</span>
-            <p class="text-amber-700 text-xs sm:text-sm text-left">Anti-cheat protection enabled. Please don't switch tabs.</p>
+            <p class="text-amber-700 text-xs sm:text-sm text-left">The quiz detects when this browser window loses focus, including some split-screen switches. Split-screen itself cannot be blocked.</p>
           </div>
           
           <button @click="startGame" :disabled="loading"
@@ -91,7 +91,7 @@
         <div v-if="tabSwitchCount > 0 && gameState === 'playing'"
           class="bg-amber-50 border border-amber-200 rounded-lg px-3 sm:px-4 py-2 flex items-center gap-2 text-amber-700 text-xs sm:text-sm">
           <span>⚠️</span>
-          <span>Tab switches detected: {{ tabSwitchCount }}</span>
+          <span>Focus losses detected: {{ tabSwitchCount }}</span>
         </div>
         
         <QuestionCard v-if="currentQuestion" :question="currentQuestion" :selectedAnswer="selectedAnswer" :isCorrect="isCorrect" :gameState="gameState" :questionChanged="questionChanged" @answer="submitAnswer" />
@@ -144,8 +144,8 @@ const {
   loadCategories, registerPlayer, startGame, submitAnswer, nextQuestion, resetGame
 } = useQuiz()
 
-function handleRegister(name: string, category: number, difficulty: Difficulty, settings: { questionTime: number; totalTime: number }) {
-  registerPlayer(name, category, difficulty, settings)
+function handleRegister(name: string, category: number, difficulty: Difficulty, settings: { questionTime: number; totalTime: number }, questionCount: number) {
+  registerPlayer(name, category, difficulty, settings, questionCount)
 }
 
 function getCategoryName(categoryId: number): string {
